@@ -2,7 +2,7 @@
 title: Privacy Policy for Gospel
 ---
 
-**Effective date:** 28 October 2026
+**Effective date:** 14 November 2026
 
 This policy explains what Gospel does with information about you. It applies to the Gospel mobile
 game on iOS and Android, published by Good Company Games ("we", "us").
@@ -29,14 +29,16 @@ following on the device, using the operating system's own app storage:
 Uninstalling the game removes all of it from the device.
 
 **A copy of your level times is kept online**, so that your progress is not lost if the game's
-stored data is cleared. That copy contains level numbers and how many seconds each took, and
-nothing else — no name, no email, no address book, nothing you have typed. It is stored against an
+stored data is cleared. That copy contains level numbers and how many seconds each took, and your
+daily streak (its length, your best, and the day you last played), and nothing else — no name, no
+email, no address book, nothing you have typed. It is stored against an
 anonymous identifier created for the installation, which we cannot connect to you, to any other
 app, or to advertising.
 
 Because that identifier belongs to the installation rather than to you, **uninstalling the game
 ends it**. A fresh install is a new anonymous identifier and starts from the beginning; it cannot
-reach the earlier progress, and neither can we.
+reach the earlier progress, and neither can we. To delete the online copy, use **Delete my data**
+before uninstalling; see *Deleting your data* below.
 
 **We measure how the game is played**, but only for players aged 16 or over who have not turned it
 off. See below.
@@ -103,14 +105,48 @@ so it can unlock what you paid for. The stores' own privacy policies apply to th
   where consent is required.
 - **Turn the daily reminder off** from the game's Settings screen, or in your device's own
   notification settings. It is never offered to anyone the game treats as a child.
-- **Delete everything** by uninstalling the game.
+- **Delete your data**, on the device and online, from the game's Settings screen. See below.
+
+## Deleting your data
+
+Gospel has no accounts, so there is no account to close. What the game holds about you is deleted
+from inside the game:
+
+1. On Gospel's title screen, open **Settings**.
+2. Tap **Delete my data**, then tap it again to confirm.
+
+You need an internet connection. If the game cannot reach its server, nothing is deleted, and you
+can try again later.
+
+That deletes, straight away:
+
+- the online copy of your level times and streak, and the anonymous identifier it was stored
+  under;
+- everything the game stores on your device about your play: progress, times, streak, the year of
+  birth you entered, and the daily reminder;
+- your advertising consent answers, which you will be asked again where they are required.
+
+It also asks Unity, which measures how the game is played on our behalf, to delete anything it has
+collected about you.
+
+Your purchases, any hints you have banked, the game's sound and display settings, and your choice
+if you had turned usage measurement off are kept. The game then starts again from the
+year-of-birth question.
+
+**If you have already uninstalled Gospel,** nobody can find the online copy again, including us:
+only your installation knew its identifier. It holds level numbers, times and a streak, and
+nothing that could identify you.
+
+**Advertising data** is held by Google rather than by us. To reset or delete your advertising
+identifier, use your device settings, as described under *Your choices* above.
 
 ## Your rights
 
 Depending on where you live, you may have the right to ask what information is held about you, to
-have it corrected or deleted, or to object to its use. Because Gospel holds nothing about you on
-our side, most such requests are best directed to Google, whose links are above. You are welcome
-to write to us at goodcompanygamesco@gmail.com and we will help where we can.
+have it corrected or deleted, or to object to its use. Nothing Gospel keeps on our side identifies
+you, so the quickest route is usually **Delete my data** (above) or, for advertising, Google, whose
+links are above. You are welcome to write to us at goodcompanygamesco@gmail.com and we will help
+where we can.
 
 If you are in the UK or EEA, the legal bases we rely on are your consent (for personalised
 advertising) and legitimate interests (for showing non-personalised advertising, without which the
