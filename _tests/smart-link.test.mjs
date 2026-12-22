@@ -58,16 +58,21 @@ function visit({ ua, touch = 0, search = "", config = {} }) {
 
 const stays = (result) => assert.equal(result.redirect, null);
 
-test("as shipped, nothing redirects and both stores say coming soon", () => {
+// The page's own settings, not LIVE: the App Store since 21 December 2026, Google Play not yet.
+test("as shipped, Apple's phones and tablets go to Gospel on the App Store and the rest stay", () => {
+  const listing = "https://apps.apple.com/app/id6805729949";
   for (const [name, ua] of Object.entries(UA)) {
     for (const touch of [0, 5]) {
       const result = visit({ ua, touch, search: "?c=share" });
+      if (/iPhone|iPod|iPad/.test(ua) || (name === "mac" && touch)) {
+        const url = new URL(result.redirect);
+        assert.equal(url.origin + url.pathname, listing, name);
+        assert.equal(url.searchParams.get("ct"), "share", name);
+        continue;
+      }
       stays(result);
-      assert.deepEqual(
-        [result.ios, result.android, result.iosSoon, result.androidSoon],
-        [null, null, true, true],
-        name,
-      );
+      assert.ok(result.ios.startsWith(listing), name);
+      assert.deepEqual([result.android, result.iosSoon, result.androidSoon], [null, false, true], name);
     }
   }
 });
