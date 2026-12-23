@@ -67,7 +67,7 @@ test("as shipped, Apple's phones and tablets go to Gospel on the App Store and t
       if (/iPhone|iPod|iPad/.test(ua) || (name === "mac" && touch)) {
         const url = new URL(result.redirect);
         assert.equal(url.origin + url.pathname, listing, name);
-        assert.equal(url.searchParams.get("ct"), "share", name);
+        assert.equal(url.search, "?pt=129333557&ct=share&mt=8", name);
         continue;
       }
       stays(result);
@@ -78,7 +78,7 @@ test("as shipped, Apple's phones and tablets go to Gospel on the App Store and t
 });
 
 test("iPhone, iPod and iPad go to the App Store with the campaign", () => {
-  const expected = `${APP_STORE}?pt=128734&ct=share`;
+  const expected = `${APP_STORE}?pt=128734&ct=share&mt=8`;
   assert.equal(visit({ ua: UA.iPhone, touch: 5, search: "?c=share", config: LIVE }).redirect, expected);
   assert.equal(visit({ ua: UA.chromeOnIPhone, touch: 5, search: "?c=share", config: LIVE }).redirect, expected);
   assert.equal(visit({ ua: UA.iPod, touch: 5, search: "?c=share", config: LIVE }).redirect, expected);
@@ -97,7 +97,7 @@ test("a computer, or a link-preview crawler, stays and is offered both stores", 
   for (const ua of [UA.mac, UA.windows, UA.facebookPreview]) {
     const result = visit({ ua, search: "?c=friend", config: LIVE });
     stays(result);
-    assert.equal(result.ios, `${APP_STORE}?pt=128734&ct=friend`);
+    assert.equal(result.ios, `${APP_STORE}?pt=128734&ct=friend&mt=8`);
     assert.equal(result.android, PLAY + "utm_source%3Dgospel_link%26utm_medium%3Dshare%26utm_campaign%3Dfriend");
     assert.equal(result.iosSoon, false);
     assert.equal(result.androidSoon, false);
@@ -118,8 +118,8 @@ test("a store that isn't live keeps its phones here and says coming soon", () =>
   stays(android);
   assert.equal(android.android, null);
   assert.equal(android.androidSoon, true);
-  assert.equal(android.ios, `${APP_STORE}?pt=128734&ct=act`);
-  assert.equal(visit({ ua: UA.iPhone, search: "?c=act", config: iosOnly }).redirect, `${APP_STORE}?pt=128734&ct=act`);
+  assert.equal(android.ios, `${APP_STORE}?pt=128734&ct=act&mt=8`);
+  assert.equal(visit({ ua: UA.iPhone, search: "?c=act", config: iosOnly }).redirect, `${APP_STORE}?pt=128734&ct=act&mt=8`);
 });
 
 test("iOS is not treated as live without an App Store ID", () => {
@@ -132,7 +132,7 @@ test("pt and ct are each left out when there is nothing to send", () => {
   const go = (config, search) => visit({ ua: UA.iPhone, touch: 5, search, config: { ...LIVE, ...config } }).redirect;
   assert.equal(go({ PROVIDER_TOKEN: "" }, ""), APP_STORE);
   assert.equal(go({ PROVIDER_TOKEN: "" }, "?c=share"), `${APP_STORE}?ct=share`);
-  assert.equal(go({}, ""), `${APP_STORE}?pt=128734`);
+  assert.equal(go({}, ""), `${APP_STORE}?pt=128734&mt=8`);
   assert.equal(
     visit({ ua: UA.android, search: "", config: LIVE }).redirect,
     PLAY + "utm_source%3Dgospel_link%26utm_medium%3Dshare",
