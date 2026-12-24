@@ -87,6 +87,24 @@ test("iPhone, iPod and iPad go to the App Store with the campaign", () => {
   assert.equal(visit({ ua: UA.mac, touch: 5, search: "?c=share", config: LIVE }).redirect, expected);
 });
 
+test("inside Facebook, Messenger, Instagram and Threads, an iPhone stays and gets the button", () => {
+  const phone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148";
+  const inApp = [
+    phone + " [FBAN/FBIOS;FBAV/520.0.0.38.101;FBBV/756351453;FBDV/iPhone16,1;FBMD/iPhone;FBSN/iOS;FBSV/18.5;FBSS/3]",
+    phone + " [FBAN/MessengerForiOS;FBAV/515.0.0.40.108;FBDV/iPhone16,1;FBSN/iOS;FBSV/18.5]",
+    phone + " Instagram 390.0.0.28.85 (iPhone16,1; iOS 18_5; en_US; en; scale=3.00; 1179x2556; 756351453)",
+    phone + " Barcelona 390.0.0.28.85 (iPhone16,1; iOS 18_5; en_US; en; scale=3.00; 1179x2556; 756351453)",
+  ];
+  // Facebook adds its own fbclid to every link; it must not reach the campaign.
+  const search = "?c=meta-mind-iconic&fbclid=IwAR0abc_123-xyz";
+  for (const ua of inApp) {
+    const result = visit({ ua, touch: 5, search });
+    stays(result);
+    assert.equal(result.ios, "https://apps.apple.com/app/id6805729949?pt=129333557&ct=meta-mind-iconic&mt=8", ua);
+    assert.equal(result.iosSoon, false, ua);
+  }
+});
+
 test("Android phones and tablets go to Google Play with the campaign in the referrer", () => {
   const expected = PLAY + "utm_source%3Dgospel_link%26utm_medium%3Dshare%26utm_campaign%3Dstreak";
   assert.equal(visit({ ua: UA.android, touch: 5, search: "?c=streak", config: LIVE }).redirect, expected);

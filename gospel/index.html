@@ -42,7 +42,12 @@
       var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
       var android = !ios && /Android/.test(ua);
 
-      if (ios && iosLive) { location.replace(appStore); return; }
+      // Inside Facebook, Messenger, Instagram and Threads, an iPhone opens links in the app's own
+      // browser, where an automatic jump to the App Store can leave a blank page. A tap on the
+      // button gets through, so those visitors stay and see it. The Facebook ads land here too.
+      var insideMetaApp = /FBAN|FBAV|Instagram|Barcelona/.test(ua);
+
+      if (ios && iosLive && !insideMetaApp) { location.replace(appStore); return; }
       if (android && ANDROID_LIVE) { location.replace(play); return; }
 
       document.addEventListener("DOMContentLoaded", function () {
